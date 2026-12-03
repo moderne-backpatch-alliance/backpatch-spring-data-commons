@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 2.6.10.1-backpatch-00004
+release: 2.6.10.1-backpatch-00005
 baseline: v2.6.10+backpatch.baseline
 fixes:
   - cve: CVE-2026-41716
@@ -34,12 +34,20 @@ fixes:
     basis: adapted
     artifacts:
       - org.springframework.data:spring-data-keyvalue
-    note: New in this release; ported onto 2.6.10; fixed at 2.6.10.1-backpatch-00004 (backpatch-spring-data-keyvalue@f06d70f).
+    note: Carried from 2.6.10.1-backpatch-00004; ported onto 2.6.10; fixed at 2.6.10.1-backpatch-00004 (backpatch-spring-data-keyvalue@f06d70f).
+  - cve: CVE-2026-41697
+    upstream_fix_url: https://github.com/spring-projects/spring-data-relational/commit/13ca6470917b2b586feefd676958881f4260bc4f
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-41697
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-spring-data-relational/compare/db819e5~1...938f33a
+    basis: adapted
+    artifacts:
+      - org.springframework.data:spring-data-relational
+    note: New in this release; ported onto 2.6.10; fixed at 2.3.10.1-backpatch-00005 (backpatch-spring-data-relational@db819e5..938f33a).
 tests:
-  commit: 36a6d85eb5b657fa51d33a6c2c35c67a960d6766
+  commit: c985961be3ce2e8c7c0bce0f2673f08177098cf6
   command: none in this repository
   runtime: none, no build or test ran for this release
-  report: spring-data-keyvalue-2.6.10.1-backpatch-00004-tests.zip
-  report_sha256: f9d32114e5b1074282ac461e8129bbd52cf2f169480d78daee50d042c22cfbb7
+  report: spring-data-relational-2.3.10.1-backpatch-00005-tests.zip
+  report_sha256: c459ac98be224de03a68673c402430e22b1aa904c588b1760dad19878bb49034
   result: pass
-  note: this release changes only the versions this repository pins, nothing ran here; its test provenance is CVE-2026-41719 carried by moderne-backpatch-alliance/backpatch-spring-data-keyvalue at v2.6.10.1-backpatch-00004, whose .backpatch/patch-evidence.yaml records the tests that ran
+  note: this release changes only the versions this repository pins, nothing ran here; its test provenance is CVE-2026-41697 carried by moderne-backpatch-alliance/backpatch-spring-data-relational at v2.3.10.1-backpatch-00005, whose .backpatch/patch-evidence.yaml records the tests that ran
