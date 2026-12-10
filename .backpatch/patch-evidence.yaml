@@ -1,0 +1,21 @@
+schema: osera-patch-evidence/0.1.0
+producer: moderne
+release: 3.4.13.1-backpatch-00001
+baseline: v3.4.13+backpatch.baseline
+fixes:
+  - cve: CVE-2026-41695
+    upstream_fix_url: https://github.com/spring-projects/spring-data-commons/commit/a4f893b66c18c70f2b22f29a2b55097b73c89941
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-41695
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-spring-data-commons/commit/4f4fc44
+    basis: backport
+    artifacts:
+      - org.springframework.data:spring-data-commons
+    note: New in this release; ported onto 3.4.13; fixed at 3.4.13.1-backpatch-00001 (backpatch-spring-data-commons@4f4fc44).
+tests:
+  commit: 4f4fc4466ba5303603324c13c2f9ead5dcf38d5c
+  command: mvn -B -T1 -Dossindex.skip=true -Dmaven.test.failure.ignore=true clean test
+  runtime: openjdk version 17.0.16 2025-07-15 LTS, Apache Maven 3.9.16
+  report: spring-data-commons-3.4.13.1-backpatch-00001-tests.zip
+  report_sha256: 3638277e533edfae2bd1b190dfcc017a4a70a333e7404752d2ec208ecb8048b2
+  result: pass
+  note: "3572 tests at the patch commit, 7 of them skipped by the suite, 2 failed or errored, each an accepted named exception. Ran, failed and accepted as named exceptions: org.springframework.data.repository.core.support.RepositoryMethodInvokerUnitTests#capturesReactiveDurationPerSubscriptionCorrectly (red at the baseline too on this machine, a timing (duration capture) test, an environment red (Peter, 2026-12-10, ask 106)); org.springframework.data.repository.core.support.RepositoryMethodInvokerUnitTests#capturesStreamDurationAsSumOfDelayTillCancel (red at the baseline too on this machine, a timing (duration capture) test, an environment red (Peter, 2026-12-10, ask 106)). Built and tested on Zulu 17.0.16 (Central's 3.4.13 jar names Build-Jdk-Spec 17)."
