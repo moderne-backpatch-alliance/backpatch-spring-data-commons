@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 2.4.15.1-backpatch-00003
+release: 2.4.15.1-backpatch-00004
 baseline: v2.4.15+backpatch.baseline
 fixes:
   - cve: CVE-2022-22980
@@ -26,12 +26,20 @@ fixes:
     basis: backport
     artifacts:
       - org.springframework.data:spring-data-commons
-    note: New in this release; ported onto 2.4.15; fixed at 2.4.15.1-backpatch-00003 (backpatch-spring-data-commons@c937802).
+    note: Carried from 2.4.15.1-backpatch-00003; ported onto 2.4.15; fixed at 2.4.15.1-backpatch-00003 (backpatch-spring-data-commons@c937802).
+  - cve: CVE-2026-41716
+    upstream_fix_url: https://github.com/spring-projects/spring-data-commons/commit/2398607384927743a89ce9e40e05ae70f766de34
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-41716
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-spring-data-commons/commit/576d3a9
+    basis: adapted
+    artifacts:
+      - org.springframework.data:spring-data-commons
+    note: New in this release; ported onto 2.4.15; fixed at 2.4.15.1-backpatch-00004 (backpatch-spring-data-commons@576d3a9).
 tests:
-  commit: c9378028e5dc8c6032bed32b7de7b02448965731
+  commit: 576d3a97597cda42f9a7b925e66e190d5f7761c9
   command: mvn -B -T1 -Dossindex.skip=true -Dmaven.test.failure.ignore=true clean test
   runtime: openjdk version 1.8.0_382, Apache Maven 3.9.16
-  report: spring-data-commons-2.4.15.1-backpatch-00003-tests.zip
-  report_sha256: 2e0fceb37240830c13d2e7ef2b4e1d59906b4a8dfea5100f2ba8cabe6ec46ca7
+  report: spring-data-commons-2.4.15.1-backpatch-00004-tests.zip
+  report_sha256: a43fa567f2bbbacd5f45bda68547e1a5a216fe22b1ff5ea2ab9ee89eccd045d2
   result: pass
-  note: "3144 tests at the patch commit, 2 of them skipped by the suite, 4 failed or errored, each an accepted named exception. Ran, failed and accepted as named exceptions: org.springframework.data.repository.core.support.RepositoryMethodInvokerUnitTests#capturesImperativeDurationCorrectly (red at the baseline too on this machine (baseline suite red on it alone, idle-machine run 07:55, 3 flake reruns), a timing (duration capture) test, an environment red (Peter, 2026-12-10, ask 106 precedent)); org.springframework.data.repository.core.support.RepositoryMethodInvokerUnitTests#capturesReactiveDurationPerSubscriptionCorrectly (wall-clock duration assertion (10% tolerance around Thread.sleep) red under machine load at the untouched 2.4.15 baseline and again at 00003 (395/225/647 ms baseline; 59.6/52.0/58.9% off at 00003); the fix (PropertyPath) does not touch repository.core.support; evidence-00003-baseline/README.txt, suite-00003.log); org.springframework.data.repository.core.support.RepositoryMethodInvokerUnitTests#capturesReactiveDurationCorrectly (wall-clock duration assertion (10% tolerance around Thread.sleep) red under machine load at the untouched 2.4.15 baseline and again at 00003 (395/225/647 ms baseline; 59.6/52.0/58.9% off at 00003); the fix (PropertyPath) does not touch repository.core.support; evidence-00003-baseline/README.txt, suite-00003.log); org.springframework.data.repository.core.support.RepositoryMethodInvokerUnitTests#capturesStreamDurationAsSumOfDelayTillCancel (wall-clock duration assertion (10% tolerance around Thread.sleep) red under machine load at the untouched 2.4.15 baseline and again at 00003 (395/225/647 ms baseline; 59.6/52.0/58.9% off at 00003); the fix (PropertyPath) does not touch repository.core.support; evidence-00003-baseline/README.txt, suite-00003.log)."
+  note: "3146 tests at the patch commit, 2 of them skipped by the suite, 3 failed or errored, each an accepted named exception. Ran, failed and accepted as named exceptions: org.springframework.data.repository.core.support.RepositoryMethodInvokerUnitTests#capturesReactiveDurationPerSubscriptionCorrectly (wall-clock duration assertion (10% tolerance around Thread.sleep) red under machine load at the untouched 2.4.15 baseline and again at 00003 (395/225/647 ms baseline; 59.6/52.0/58.9% off at 00003); the fix (PropertyPath) does not touch repository.core.support; evidence-00003-baseline/README.txt, suite-00003.log); org.springframework.data.repository.core.support.RepositoryMethodInvokerUnitTests#capturesReactiveDurationCorrectly (wall-clock duration assertion (10% tolerance around Thread.sleep) red under machine load at the untouched 2.4.15 baseline and again at 00003 (395/225/647 ms baseline; 59.6/52.0/58.9% off at 00003); the fix (PropertyPath) does not touch repository.core.support; evidence-00003-baseline/README.txt, suite-00003.log); org.springframework.data.repository.core.support.RepositoryMethodInvokerUnitTests#capturesStreamDurationAsSumOfDelayTillCancel (wall-clock duration assertion (10% tolerance around Thread.sleep) red under machine load at the untouched 2.4.15 baseline and again at 00003 (395/225/647 ms baseline; 59.6/52.0/58.9% off at 00003); the fix (PropertyPath) does not touch repository.core.support; evidence-00003-baseline/README.txt, suite-00003.log)."
