@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 3.3.13.1-backpatch-00002
+release: 3.3.13.1-backpatch-00003
 baseline: v3.3.13+backpatch.baseline
 fixes:
   - cve: CVE-2026-41696
@@ -18,12 +18,20 @@ fixes:
     basis: backport
     artifacts:
       - org.springframework.data:spring-data-commons
-    note: New in this release; ported onto 3.3.13; fixed at 3.3.13.1-backpatch-00002 (backpatch-spring-data-commons@c234259).
+    note: Carried from 3.3.13.1-backpatch-00002; ported onto 3.3.13; fixed at 3.3.13.1-backpatch-00002 (backpatch-spring-data-commons@c234259).
+  - cve: CVE-2026-41716
+    upstream_fix_url: https://github.com/spring-projects/spring-data-commons/commit/2398607384927743a89ce9e40e05ae70f766de34
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-41716
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-spring-data-commons/commit/23cc351
+    basis: backport
+    artifacts:
+      - org.springframework.data:spring-data-commons
+    note: New in this release; ported onto 3.3.13; fixed at 3.3.13.1-backpatch-00003 (backpatch-spring-data-commons@23cc351).
 tests:
-  commit: c2342593dfaa88154f85955a301f20fbc75ef981
+  commit: 23cc35116dce2d3b99969aa302af7436c76ab370
   command: mvn -B -T1 -Dossindex.skip=true -Dmaven.test.failure.ignore=true clean test
   runtime: openjdk version 17.0.16 2025-07-15 LTS, Apache Maven 3.9.16
-  report: spring-data-commons-3.3.13.1-backpatch-00002-tests.zip
-  report_sha256: fd5ae3120b8ec84c35647ba46bfc9aaf48dfa635ba48ea29c02b03470abfa0d1
+  report: spring-data-commons-3.3.13.1-backpatch-00003-tests.zip
+  report_sha256: 2ce78d2f314e44efff8fee27397894f81406fd2ef240a4d8e2fef76f3624abbe
   result: pass
-  note: "3556 tests at the patch commit, 7 of them skipped by the suite, 2 failed or errored, each an accepted named exception. Ran, failed and accepted as named exceptions: org.springframework.data.repository.core.support.RepositoryMethodInvokerUnitTests#capturesReactiveDurationPerSubscriptionCorrectly (red at the baseline too on this machine, a timing (duration capture) test, an environment red (Peter, 2026-12-10, ask 106)); org.springframework.data.repository.core.support.RepositoryMethodInvokerUnitTests#capturesStreamDurationAsSumOfDelayTillCancel (red at the baseline too on this machine, a timing (duration capture) test, an environment red (Peter, 2026-12-10, ask 106)). Built and tested on Zulu 17.0.16 (spring-data-parent 3.3.13 builds for Java 17)."
+  note: "3558 tests at the patch commit, 7 of them skipped by the suite, 2 failed or errored, each an accepted named exception. Ran, failed and accepted as named exceptions: org.springframework.data.repository.core.support.RepositoryMethodInvokerUnitTests#capturesReactiveDurationPerSubscriptionCorrectly (red at the baseline too on this machine, a timing (duration capture) test, an environment red (Peter, 2026-12-10, ask 106)); org.springframework.data.repository.core.support.RepositoryMethodInvokerUnitTests#capturesStreamDurationAsSumOfDelayTillCancel (red at the baseline too on this machine, a timing (duration capture) test, an environment red (Peter, 2026-12-10, ask 106)). Built and tested on Zulu 17.0.16 (spring-data-parent 3.3.13 builds for Java 17)."
