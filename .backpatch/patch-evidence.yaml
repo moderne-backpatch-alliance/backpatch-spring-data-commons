@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 3.4.13.1-backpatch-00001
+release: 3.4.13.1-backpatch-00002
 baseline: v3.4.13+backpatch.baseline
 fixes:
   - cve: CVE-2026-41695
@@ -10,12 +10,20 @@ fixes:
     basis: backport
     artifacts:
       - org.springframework.data:spring-data-commons
-    note: New in this release; ported onto 3.4.13; fixed at 3.4.13.1-backpatch-00001 (backpatch-spring-data-commons@4f4fc44).
+    note: Carried from 3.4.13.1-backpatch-00001; ported onto 3.4.13; fixed at 3.4.13.1-backpatch-00001 (backpatch-spring-data-commons@4f4fc44).
+  - cve: CVE-2026-41696
+    upstream_fix_url: https://github.com/spring-projects/spring-data-mongodb/commit/24d5afc0c7df223150e06fce3f64c226bcc88ca2
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-41696
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-spring-data-mongodb/commit/fcbe579
+    basis: backport
+    artifacts:
+      - org.springframework.data:spring-data-mongodb
+    note: New in this release; ported onto 3.4.13; fixed at 4.4.13.1-backpatch-00002 (backpatch-spring-data-mongodb@fcbe579).
 tests:
-  commit: 4f4fc4466ba5303603324c13c2f9ead5dcf38d5c
-  command: mvn -B -T1 -Dossindex.skip=true -Dmaven.test.failure.ignore=true clean test
-  runtime: openjdk version 17.0.16 2025-07-15 LTS, Apache Maven 3.9.16
-  report: spring-data-commons-3.4.13.1-backpatch-00001-tests.zip
-  report_sha256: 3638277e533edfae2bd1b190dfcc017a4a70a333e7404752d2ec208ecb8048b2
+  commit: 699e2e49e00cc5c9df7b9bf04966f0ba243020c6
+  command: none in this repository
+  runtime: none, no build or test ran for this release
+  report: spring-data-mongodb-4.4.13.1-backpatch-00002-tests.zip
+  report_sha256: 367ce4f5526127e219435e37f4344959fe79ba7a1e3529696ef698fd45c343e0
   result: pass
-  note: "3572 tests at the patch commit, 7 of them skipped by the suite, 2 failed or errored, each an accepted named exception. Ran, failed and accepted as named exceptions: org.springframework.data.repository.core.support.RepositoryMethodInvokerUnitTests#capturesReactiveDurationPerSubscriptionCorrectly (red at the baseline too on this machine, a timing (duration capture) test, an environment red (Peter, 2026-12-10, ask 106)); org.springframework.data.repository.core.support.RepositoryMethodInvokerUnitTests#capturesStreamDurationAsSumOfDelayTillCancel (red at the baseline too on this machine, a timing (duration capture) test, an environment red (Peter, 2026-12-10, ask 106)). Built and tested on Zulu 17.0.16 (Central's 3.4.13 jar names Build-Jdk-Spec 17)."
+  note: this release changes only the versions this repository pins, nothing ran here; its test provenance is CVE-2026-41696 carried by moderne-backpatch-alliance/backpatch-spring-data-mongodb at v4.4.13.1-backpatch-00002, whose .backpatch/patch-evidence.yaml records the tests that ran
