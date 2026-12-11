@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 2.5.12.1-backpatch-00002
+release: 2.5.12.1-backpatch-00003
 baseline: v2.5.12+backpatch.baseline
 fixes:
   - cve: CVE-2026-41711
@@ -18,12 +18,20 @@ fixes:
     basis: adapted
     artifacts:
       - org.springframework.data:spring-data-commons
-    note: New in this release; ported onto 2.5.12; fixed at 2.5.12.1-backpatch-00002 (backpatch-spring-data-commons@29cc607).
+    note: Carried from 2.5.12.1-backpatch-00002; ported onto 2.5.12; fixed at 2.5.12.1-backpatch-00002 (backpatch-spring-data-commons@29cc607).
+  - cve: CVE-2026-41721
+    upstream_fix_url: https://github.com/spring-projects/spring-data-commons/commit/e33b68517cf4e207a36bb3d520a93b3d10842bd4
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-41721
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-spring-data-commons/commit/cb12fb1
+    basis: adapted
+    artifacts:
+      - org.springframework.data:spring-data-commons
+    note: New in this release; ported onto 2.5.12; fixed at 2.5.12.1-backpatch-00003 (backpatch-spring-data-commons@cb12fb1).
 tests:
-  commit: 29cc6071b6ad22ee3c331fba8700e44457541938
+  commit: cb12fb1ef4b6adf59e43412c997f043c61c4535d
   command: mvn -B -T1 -Dossindex.skip=true -Dmaven.test.failure.ignore=true clean test
   runtime: openjdk version 1.8.0_382, Apache Maven 3.9.16
-  report: spring-data-commons-2.5.12.1-backpatch-00002-tests.zip
-  report_sha256: 40e527990c7e59571645fa03f1b90f011604f92e30dc6cf8e2d5e00d7a3fae08
+  report: spring-data-commons-2.5.12.1-backpatch-00003-tests.zip
+  report_sha256: 2201f224a50525b650854e04b7a93a5df7f76b142a3a58887e97beb2c2c9908b
   result: pass
-  note: "3196 tests at the patch commit, 3 of them skipped by the suite, 4 failed or errored, each an accepted named exception. Ran, failed and accepted as named exceptions: org.springframework.data.repository.core.support.RepositoryMethodInvokerUnitTests#capturesImperativeDurationCorrectly (red at the untouched 2.5.12 baseline on this machine and again on the flake rerun (preflight-baseline.log, preflight-baseline-flake-rerun.log at load 12.33), a timing (duration capture) test with 10% tolerance around Thread.sleep, an environment red (Peter, 2026-12-10, ask 106; orchestrator 12-11)); org.springframework.data.repository.core.support.RepositoryMethodInvokerUnitTests#capturesReactiveDurationPerSubscriptionCorrectly (red at the untouched 2.5.12 baseline on this machine and again on the flake rerun (preflight-baseline.log, preflight-baseline-flake-rerun.log at load 12.33), a timing (duration capture) test with 10% tolerance around Thread.sleep, an environment red (Peter, 2026-12-10, ask 106; orchestrator 12-11)); org.springframework.data.repository.core.support.RepositoryMethodInvokerUnitTests#capturesReactiveDurationCorrectly (red at the untouched 2.5.12 baseline on this machine and again on the flake rerun (preflight-baseline.log, preflight-baseline-flake-rerun.log at load 12.33), a timing (duration capture) test with 10% tolerance around Thread.sleep, an environment red (Peter, 2026-12-10, ask 106; orchestrator 12-11)); org.springframework.data.repository.core.support.RepositoryMethodInvokerUnitTests#capturesStreamDurationAsSumOfDelayTillCancel (red at the untouched 2.5.12 baseline on this machine and again on the flake rerun (preflight-baseline.log, preflight-baseline-flake-rerun.log at load 12.33), a timing (duration capture) test with 10% tolerance around Thread.sleep, an environment red (Peter, 2026-12-10, ask 106; orchestrator 12-11))."
+  note: "3201 tests at the patch commit, 3 of them skipped by the suite, 4 failed or errored, each an accepted named exception. Ran, failed and accepted as named exceptions: org.springframework.data.repository.core.support.RepositoryMethodInvokerUnitTests#capturesImperativeDurationCorrectly (red at the untouched 2.5.12 baseline on this machine and again on the flake rerun (preflight-baseline.log, preflight-baseline-flake-rerun.log at load 12.33), a timing (duration capture) test with 10% tolerance around Thread.sleep, an environment red (Peter, 2026-12-10, ask 106; orchestrator 12-11)); org.springframework.data.repository.core.support.RepositoryMethodInvokerUnitTests#capturesReactiveDurationPerSubscriptionCorrectly (red at the untouched 2.5.12 baseline on this machine and again on the flake rerun (preflight-baseline.log, preflight-baseline-flake-rerun.log at load 12.33), a timing (duration capture) test with 10% tolerance around Thread.sleep, an environment red (Peter, 2026-12-10, ask 106; orchestrator 12-11)); org.springframework.data.repository.core.support.RepositoryMethodInvokerUnitTests#capturesReactiveDurationCorrectly (red at the untouched 2.5.12 baseline on this machine and again on the flake rerun (preflight-baseline.log, preflight-baseline-flake-rerun.log at load 12.33), a timing (duration capture) test with 10% tolerance around Thread.sleep, an environment red (Peter, 2026-12-10, ask 106; orchestrator 12-11)); org.springframework.data.repository.core.support.RepositoryMethodInvokerUnitTests#capturesStreamDurationAsSumOfDelayTillCancel (red at the untouched 2.5.12 baseline on this machine and again on the flake rerun (preflight-baseline.log, preflight-baseline-flake-rerun.log at load 12.33), a timing (duration capture) test with 10% tolerance around Thread.sleep, an environment red (Peter, 2026-12-10, ask 106; orchestrator 12-11))."
