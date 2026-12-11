@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 3.2.12.1-backpatch-00002
+release: 3.2.12.1-backpatch-00003
 baseline: v3.2.12+backpatch.baseline
 fixes:
   - cve: CVE-2026-41696
@@ -10,7 +10,7 @@ fixes:
     basis: adapted
     artifacts:
       - org.springframework.data:spring-data-mongodb
-    note: Carried from 3.2.12.1-backpatch-00001; ported onto 3.2.12; fixed at 3.2.12.1-backpatch-00001 (backpatch-spring-data-mongodb@e6e7e38).
+    note: Carried from 3.2.12.1-backpatch-00001; ported onto 3.2.12; fixed at 4.2.12.1-backpatch-00001 (backpatch-spring-data-mongodb@e6e7e38).
   - cve: CVE-2026-41711
     upstream_fix_url: https://github.com/spring-projects/spring-data-commons/commit/c3b2abf2968d6fdbd4bbbecf58fec0832ea69755
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-41711
@@ -18,12 +18,20 @@ fixes:
     basis: backport
     artifacts:
       - org.springframework.data:spring-data-commons
-    note: New in this release; ported onto 3.2.12; fixed at 3.2.12.1-backpatch-00002 (backpatch-spring-data-commons@f1e8198).
+    note: Carried from 3.2.12.1-backpatch-00002; ported onto 3.2.12; fixed at 3.2.12.1-backpatch-00002 (backpatch-spring-data-commons@f1e8198).
+  - cve: CVE-2026-41717
+    upstream_fix_url: https://github.com/spring-projects/spring-data-mongodb/commit/4488760cdbf5ab459b1da5ac2a25dba49dea5fda
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-41717
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-spring-data-mongodb/commit/4e4883d
+    basis: adapted
+    artifacts:
+      - org.springframework.data:spring-data-mongodb
+    note: New in this release; ported onto 3.2.12; fixed at 4.2.12.1-backpatch-00003 (backpatch-spring-data-mongodb@4e4883d).
 tests:
-  commit: f1e819865942a874c29caeb5ab01caac3625803b
-  command: mvn -B -T1 -Dossindex.skip=true -Dmaven.test.failure.ignore=true clean test
-  runtime: openjdk version 17.0.16 2025-07-15 LTS, Apache Maven 3.9.16
-  report: spring-data-commons-3.2.12.1-backpatch-00002-tests.zip
-  report_sha256: adb1460c60d2f09bfd93de27fe11dd87821ae604d91831ca64ff5a7bf5e0bc34
+  commit: b1e0c204eb3b498fda9643e4d4b8b785d18c936f
+  command: none in this repository
+  runtime: none, no build or test ran for this release
+  report: spring-data-mongodb-4.2.12.1-backpatch-00003-tests.zip
+  report_sha256: 3d272f8b955d45338fea331714b39a5ff64937cd7979599446053f09167678ed
   result: pass
-  note: "3524 tests at the patch commit, 7 of them skipped by the suite, 2 failed or errored, each an accepted named exception. Ran, failed and accepted as named exceptions: org.springframework.data.repository.core.support.RepositoryMethodInvokerUnitTests#capturesReactiveDurationPerSubscriptionCorrectly (red at the baseline too on this machine (evidence-00002-baseline/README.txt), a timing (duration capture) test, an environment red (Peter, 2026-12-10, ask 106)); org.springframework.data.repository.core.support.RepositoryMethodInvokerUnitTests#capturesStreamDurationAsSumOfDelayTillCancel (red at the baseline too on this machine (evidence-00002-baseline/README.txt), a timing (duration capture) test, an environment red (Peter, 2026-12-10, ask 106)). Built and tested on Zulu 17.0.16 (spring-data-parent 3.2.12 builds for Java 17)."
+  note: this release changes only the versions this repository pins, nothing ran here; its test provenance is CVE-2026-41717 carried by moderne-backpatch-alliance/backpatch-spring-data-mongodb at v4.2.12.1-backpatch-00003, whose .backpatch/patch-evidence.yaml records the tests that ran
