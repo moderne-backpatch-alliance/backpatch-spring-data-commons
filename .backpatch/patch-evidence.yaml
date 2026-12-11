@@ -1,0 +1,29 @@
+schema: osera-patch-evidence/0.1.0
+producer: moderne
+release: 3.1.12.1-backpatch-00002
+baseline: v3.1.12+backpatch.baseline
+fixes:
+  - cve: CVE-2026-41696
+    upstream_fix_url: https://github.com/spring-projects/spring-data-mongodb/commit/24d5afc0c7df223150e06fce3f64c226bcc88ca2
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-41696
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-spring-data-mongodb/commit/7142c41
+    basis: adapted
+    artifacts:
+      - org.springframework.data:spring-data-mongodb
+    note: Carried from 3.1.12.1-backpatch-00001; ported onto 3.1.12; fixed at 3.1.12.1-backpatch-00001 (backpatch-spring-data-mongodb@7142c41).
+  - cve: CVE-2026-41711
+    upstream_fix_url: https://github.com/spring-projects/spring-data-commons/commit/c3b2abf2968d6fdbd4bbbecf58fec0832ea69755
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-41711
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-spring-data-commons/commit/75b16b4
+    basis: backport
+    artifacts:
+      - org.springframework.data:spring-data-commons
+    note: New in this release; ported onto 3.1.12; fixed at 3.1.12.1-backpatch-00002 (backpatch-spring-data-commons@75b16b4).
+tests:
+  commit: 75b16b4e9b7e1e895b75496df2a205077bb2b5ef
+  command: mvn -B -T1 -Dossindex.skip=true -Dmaven.test.failure.ignore=true clean test
+  runtime: openjdk version 17.0.16 2025-07-15 LTS, Apache Maven 3.9.16
+  report: spring-data-commons-3.1.12.1-backpatch-00002-tests.zip
+  report_sha256: 5530b72c01348ced882d42eb9ab16a359c100ff00e8686ebc6e8176ff1e8609b
+  result: pass
+  note: "3375 tests at the patch commit, 7 of them skipped by the suite, 3 failed or errored, each an accepted named exception. Ran, failed and accepted as named exceptions: org.springframework.data.repository.core.support.RepositoryMethodInvokerUnitTests#capturesImperativeDurationCorrectly (red at the untouched 3.1.12 baseline on this machine (296/321/322 ms for 250, 410 ms for 350, 10% tolerance; evidence-00002-baseline/README.txt, preflight-baseline.log), a timing (duration capture) test, an environment red (Peter, 2026-12-10, ask 106)); org.springframework.data.repository.core.support.RepositoryMethodInvokerUnitTests#capturesReactiveDurationPerSubscriptionCorrectly (red at the untouched 3.1.12 baseline on this machine (296/321/322 ms for 250, 410 ms for 350, 10% tolerance; evidence-00002-baseline/README.txt, preflight-baseline.log), a timing (duration capture) test, an environment red (Peter, 2026-12-10, ask 106)); org.springframework.data.repository.core.support.RepositoryMethodInvokerUnitTests#capturesReactiveDurationCorrectly (red at the untouched 3.1.12 baseline on this machine (296/321/322 ms for 250, 410 ms for 350, 10% tolerance; evidence-00002-baseline/README.txt, preflight-baseline.log), a timing (duration capture) test, an environment red (Peter, 2026-12-10, ask 106)). Built and tested on Zulu 17.0.16 (spring-data-parent 3.1.12 builds for Java 17)."
